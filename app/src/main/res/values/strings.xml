@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">Recordatorios</string>
+
+    <string name="resumen">Total: %1$d · Pendientes: %2$d · Prioridad alta: %3$d</string>
+    <string name="solo_pendientes">Mostrar solo pendientes</string>
+    <string name="lista_vacia">No hay recordatorios para mostrar</string>
+    <string name="sin_pendientes">No hay recordatorios pendientes</string>
+
+    <string name="prioridad">Prioridad %1$s</string>
+    <string name="fecha_limite">Fecha límite: %1$s</string>
+    <string name="vencido">Vencido</string>
 </resources>
