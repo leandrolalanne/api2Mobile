@@ -1,6 +1,8 @@
 package com.example.recordatorios.validation
 
+import com.example.recordatorios.domain.Categoria
 import com.example.recordatorios.domain.EstadoRecordatorio
+import com.example.recordatorios.domain.Prioridad
 import com.example.recordatorios.domain.Recordatorio
 import java.time.LocalDate
 
@@ -9,7 +11,7 @@ import java.time.LocalDate
  * o el mensaje de error si no lo es. Un dato inválido no es una excepción.
  */
 
-const val MIN_CARACTERES_TITULO = 3
+const val MIN_CARACTERES_TITULO = 4
 const val MAX_CARACTERES_TITULO = 60
 const val MAX_CARACTERES_DESCRIPCION = 200
 
@@ -32,6 +34,15 @@ fun validarDescripcion(descripcion: String?): String? =
     } else {
         null
     }
+
+fun validarCategoria(categoria: Categoria?, opciones: List<Categoria>): String? = when {
+    categoria == null -> "Seleccioná una categoría"
+    categoria !in opciones -> "La categoría no es válida"
+    else -> null
+}
+
+fun validarPrioridad(prioridad: Prioridad?): String? =
+    if (prioridad == null) "Seleccioná una prioridad" else null
 
 /** Un recordatorio pendiente no puede tener la fecha límite en el pasado. */
 fun validarFechaLimite(

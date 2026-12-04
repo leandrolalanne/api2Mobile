@@ -8,6 +8,8 @@ sealed class Prioridad(val nivel: Int) {
     object Baja : Prioridad(1)
 }
 
+val prioridades = listOf(Prioridad.Alta, Prioridad.Media, Prioridad.Baja)
+
 sealed class EstadoRecordatorio {
     object Pendiente : EstadoRecordatorio()
     object EnCurso : EstadoRecordatorio()

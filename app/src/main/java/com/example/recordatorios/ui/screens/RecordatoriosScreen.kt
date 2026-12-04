@@ -120,7 +120,7 @@ private fun ListaRecordatorios(recordatorios: List<Recordatorio>) {
             item { Text(stringResource(R.string.sin_pendientes)) }
         }
         items(visibles, key = { it.id }) { recordatorio ->
-            TarjetaRecordatorio(recordatorio)
+            TarjetaRecordatorio(recordatorio, onClick = {})
         }
     }
 }

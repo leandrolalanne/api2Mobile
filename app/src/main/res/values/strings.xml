@@ -9,4 +9,10 @@
     <string name="prioridad">Prioridad %1$s</string>
     <string name="fecha_limite">Fecha límite: %1$s</string>
     <string name="vencido">Vencido</string>
+
+    <string name="campo_titulo">Título</string>
+    <string name="campo_descripcion">Descripción (opcional)</string>
+    <string name="campo_categoria">Categoría</string>
+    <string name="campo_prioridad">Prioridad</string>
+    <string name="seleccionar_categoria">Seleccioná una categoría</string>
 </resources>

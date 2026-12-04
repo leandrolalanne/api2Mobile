@@ -39,8 +39,12 @@ import com.example.recordatorios.ui.theme.coloresPorCategoria
 import java.time.LocalDate
 
 @Composable
-fun TarjetaRecordatorio(recordatorio: Recordatorio, modifier: Modifier = Modifier) {
-    Card(modifier = modifier.fillMaxWidth()) {
+fun TarjetaRecordatorio(
+    recordatorio: Recordatorio,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Card(onClick = onClick, modifier = modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
@@ -117,6 +121,7 @@ private fun TarjetaRecordatorioPreview() {
                 descripcion = "Llevar la orden de la obra social",
                 fechaLimite = LocalDate.now().plusDays(7)
             ),
+            onClick = {},
             modifier = Modifier.padding(16.dp)
         )
     }

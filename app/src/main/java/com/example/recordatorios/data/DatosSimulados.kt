@@ -19,11 +19,13 @@ object DatosSimulados {
     val salud = Categoria(3, "Salud")
     val personal = Categoria(4, "Personal")
 
+    val categorias = listOf(trabajo, estudio, salud, personal)
+
     private val hoy = LocalDate.now()
 
     private val todos = listOf(
         Recordatorio(
-            1, "Entregar la Actividad 1", estudio, Prioridad.Alta, EstadoRecordatorio.EnCurso,
+            1, "Entregar la Actividad 2", estudio, Prioridad.Alta, EstadoRecordatorio.EnCurso,
             descripcion = "Subir el PDF con las capturas y el link al repositorio",
             fechaLimite = hoy.plusDays(3)
         ),

@@ -4,8 +4,10 @@ import com.example.recordatorios.domain.Categoria
 import com.example.recordatorios.domain.EstadoRecordatorio
 import com.example.recordatorios.domain.Prioridad
 import com.example.recordatorios.domain.Recordatorio
+import com.example.recordatorios.validation.validarCategoria
 import com.example.recordatorios.validation.validarDescripcion
 import com.example.recordatorios.validation.validarFechaLimite
+import com.example.recordatorios.validation.validarPrioridad
 import com.example.recordatorios.validation.validarRecordatorio
 import com.example.recordatorios.validation.validarTitulo
 import org.junit.Assert.assertEquals
@@ -29,6 +31,7 @@ class ValidacionesTest {
     @Test
     fun `titulo respeta los limites de caracteres`() {
         assertNotNull(validarTitulo("Ir"))
+        assertNotNull(validarTitulo(" Gym "))
         assertNull(validarTitulo("Ir al médico"))
         assertNotNull(validarTitulo("a".repeat(61)))
     }
@@ -37,6 +40,20 @@ class ValidacionesTest {
     fun `descripcion es opcional`() {
         assertNull(validarDescripcion(null))
         assertNotNull(validarDescripcion("a".repeat(201)))
+    }
+
+    @Test
+    fun `categoria tiene que estar entre las opciones`() {
+        val opciones = listOf(salud)
+        assertNotNull(validarCategoria(null, opciones))
+        assertNotNull(validarCategoria(Categoria(9, "Otra"), opciones))
+        assertNull(validarCategoria(salud, opciones))
+    }
+
+    @Test
+    fun `prioridad es obligatoria`() {
+        assertNotNull(validarPrioridad(null))
+        assertNull(validarPrioridad(Prioridad.Media))
     }
 
     @Test
