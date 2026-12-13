@@ -15,11 +15,3 @@ sealed class EstadoRecordatorio {
     object EnCurso : EstadoRecordatorio()
     object Completado : EstadoRecordatorio()
 }
-
-/** Estado de la pantalla: solo puede estar en uno a la vez. */
-sealed class EstadoPantalla {
-    object Cargando : EstadoPantalla()
-    object Vacia : EstadoPantalla()
-    data class ConDatos(val recordatorios: List<Recordatorio>) : EstadoPantalla()
-    data class Error(val mensaje: String) : EstadoPantalla()
-}

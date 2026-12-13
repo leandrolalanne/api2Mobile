@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.example.recordatorios.ui.screens.RecordatoriosScreen
+import com.example.recordatorios.ui.navegacion.AppNavegacion
 import com.example.recordatorios.ui.theme.RecordatoriosTheme
 
 class MainActivity : ComponentActivity() {
@@ -13,7 +13,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             RecordatoriosTheme {
-                RecordatoriosScreen()
+                AppNavegacion()
             }
         }
     }
